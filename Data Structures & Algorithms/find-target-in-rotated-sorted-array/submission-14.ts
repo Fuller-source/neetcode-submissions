@@ -1,0 +1,44 @@
+class Solution {
+    /**
+     * @param {number[]} nums
+     * @param {number} target
+     * @return {number}
+     */
+    search(nums: number[], target: number): number {
+        
+        let minIndex = this.findMinIndex(nums)
+        let left = this.binSearch(nums, target, 0, minIndex - 1)
+        let right = this.binSearch(nums, target, minIndex, nums.length - 1)
+
+        return Math.max(left, right)
+    }
+
+    binSearch(nums: number[], target: number, low: number, high: number): number {
+        while (low <= high){
+            const mid = Math.floor((low + high) / 2)
+            if (nums[mid] == target){
+                return mid
+            } else if (target < nums[mid]){
+                high = mid - 1
+            } else {
+                low = mid + 1
+            }
+        }
+        return -1
+    }
+
+    findMinIndex(nums: number[]): number {
+        let low = 0
+        let high = nums.length - 1
+
+        while (low < high){
+            const mid = Math.floor((high + low) / 2)
+            if (nums[mid] > nums[high]){
+                low = mid + 1
+            } else {
+                high = mid
+            }
+        }
+        return low
+    }
+}
